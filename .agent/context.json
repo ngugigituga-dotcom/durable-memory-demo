@@ -1,0 +1,57 @@
+{
+  "build_dir": "build",
+  "cmake_configure_args": [
+    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    "-DCMAKE_BUILD_TYPE=Debug"
+  ],
+  "compile_commands_path": "build/compile_commands.json",
+  "compile_commands_symlink": "compile_commands.json",
+  "detected_targets": [],
+  "exclude_dirs": [
+    "build",
+    ".git",
+    ".agent",
+    ".vscode",
+    ".github"
+  ],
+  "key_files": [
+    ".clang-format",
+    "AGENTS.md",
+    "CMakeLists.txt"
+  ],
+  "last_scan_utc": "2026-01-29T21:36:20.689125+00:00",
+  "repo_root": "/home/gituga/durable-memory-demo",
+  "repo_tree": [
+    ".clang-format",
+    "AGENTS.md",
+    "CMakeLists.txt",
+    "README.md",
+    "compile_commands.json",
+    "docs/architecture.md",
+    "docs/project_state.md",
+    "docs/todo.md",
+    "src/main.cpp",
+    "tools/agent/__pycache__/commands.cpython-312.pyc",
+    "tools/agent/__pycache__/config.cpython-312.pyc",
+    "tools/agent/__pycache__/diagnostics.cpython-312.pyc",
+    "tools/agent/__pycache__/memory.cpython-312.pyc",
+    "tools/agent/__pycache__/repo_scan.cpython-312.pyc",
+    "tools/agent/commands.py",
+    "tools/agent/config.py",
+    "tools/agent/diagnostics.py",
+    "tools/agent/main.py",
+    "tools/agent/memory.py",
+    "tools/agent/refactor.py",
+    "tools/agent/repo_scan.py"
+  ],
+  "source_extensions": [
+    ".cpp",
+    ".cc",
+    ".cxx",
+    ".c",
+    ".hpp",
+    ".h",
+    ".hh",
+    ".hxx"
+  ]
+}

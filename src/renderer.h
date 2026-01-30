@@ -1,11 +1,11 @@
 #pragma once
 
 #include <SDL2/SDL.h>
-#include <vector>
-#include <memory>
 #include <cmath>
+#include <memory>
+#include <vector>
 
-extern SDL_Renderer* gRenderer;
+extern SDL_Renderer *gRenderer;
 
 struct Transform {
     SDL_FPoint position{0.0f, 0.0f};
@@ -16,14 +16,13 @@ struct Node {
     Transform local;
     SDL_FPoint world_position{0.0f, 0.0f};
     float world_rotation = 0.0f;
-    Node* parent = nullptr;
+    Node *parent = nullptr;
     std::vector<std::unique_ptr<Node>> children;
 
-    template<typename T>
-    T* addChild() {
+    template <typename T> T *addChild() {
         auto p = std::make_unique<T>();
         p->parent = this;
-        T* ptr = p.get();
+        T *ptr = p.get();
         children.emplace_back(std::move(p));
         return ptr;
     }
@@ -33,21 +32,25 @@ struct Node {
         if (parent) {
             float s = std::sin(parent->world_rotation);
             float c = std::cos(parent->world_rotation);
-            world_position.x = parent->world_position.x + (local.position.x * c - local.position.y * s);
-            world_position.y = parent->world_position.y + (local.position.x * s + local.position.y * c);
+            world_position.x =
+                parent->world_position.x + (local.position.x * c - local.position.y * s);
+            world_position.y =
+                parent->world_position.y + (local.position.x * s + local.position.y * c);
             world_rotation = parent->world_rotation + local.rotation;
         } else {
             world_position = local.position;
             world_rotation = local.rotation;
         }
 
-        for (auto& ch : children) ch->updateWorld();
+        for (auto &ch : children)
+            ch->updateWorld();
     }
 
     virtual void update() { updateWorld(); }
 
     virtual void draw() {
-        for (auto& ch : children) ch->draw();
+        for (auto &ch : children)
+            ch->draw();
     }
 
     virtual ~Node() = default;
@@ -60,7 +63,8 @@ struct CircleNode : Node {
 
     void draw() override {
         // draw self as a small filled circle
-        if (!gRenderer) return;
+        if (!gRenderer)
+            return;
         const int steps = 16;
         for (int i = 0; i < steps; ++i) {
             float a0 = (2.0f * M_PI * i) / steps;
@@ -78,14 +82,14 @@ struct CircleNode : Node {
 };
 
 struct EdgeNode : Node {
-    CircleNode* a = nullptr;
-    CircleNode* b = nullptr;
+    CircleNode *a = nullptr;
+    CircleNode *b = nullptr;
 
     void draw() override {
-        if (!gRenderer) return;
+        if (!gRenderer)
+            return;
         if (a && b) {
-            SDL_RenderDrawLine(gRenderer,
-                               static_cast<int>(std::round(a->world_position.x)),
+            SDL_RenderDrawLine(gRenderer, static_cast<int>(std::round(a->world_position.x)),
                                static_cast<int>(std::round(a->world_position.y)),
                                static_cast<int>(std::round(b->world_position.x)),
                                static_cast<int>(std::round(b->world_position.y)));

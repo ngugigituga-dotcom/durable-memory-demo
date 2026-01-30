@@ -5,5 +5,5 @@
 // leave this as a lightweight stub for compilation.
 
 namespace animation {
-    inline void initialize() {}
-}
+inline void initialize() {}
+} // namespace animation

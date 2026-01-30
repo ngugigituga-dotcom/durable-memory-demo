@@ -1,0 +1,52 @@
+{
+  "has_errors": true,
+  "phases": [
+    {
+      "name": "clang_format_check",
+      "returncode": 1,
+      "stdout": "clang-format differences found in:\n- tests/error_export_test.cpp\n",
+      "stderr": "",
+      "command": [
+        "clang-format",
+        "<check>"
+      ]
+    },
+    {
+      "name": "build",
+      "returncode": 0,
+      "stdout": "[ 11%] Built target hello\n[ 22%] Built target construction_visualizer\n[ 33%] Built target scheduler_export\n[ 44%] Built target smoke_test\n[ 55%] Built target validation_test\n[ 66%] Built target core_model_test\n[ 77%] Built target cpm_engine_test\n[ 88%] Built target export_test\n[100%] Built target error_export_test\n",
+      "stderr": "",
+      "command": [
+        "/usr/bin/cmake",
+        "--build",
+        "/home/gituga/durable-memory-demo/build"
+      ]
+    },
+    {
+      "name": "ctest",
+      "returncode": 0,
+      "stdout": "Internal ctest changing into directory: /home/gituga/durable-memory-demo/build\nTest project /home/gituga/durable-memory-demo/build\n    Start 1: smoke\n1/6 Test #1: smoke ............................   Passed    0.01 sec\n    Start 2: validation\n2/6 Test #2: validation .......................   Passed    0.01 sec\n    Start 3: core_model\n3/6 Test #3: core_model .......................   Passed    0.01 sec\n    Start 4: cpm_engine\n4/6 Test #4: cpm_engine .......................   Passed    0.01 sec\n    Start 5: export\n5/6 Test #5: export ...........................   Passed    0.02 sec\n    Start 6: error_export\n6/6 Test #6: error_export .....................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 6\n\nTotal Test time (real) =   0.06 sec\n",
+      "stderr": "",
+      "command": [
+        "/usr/bin/ctest",
+        "--test-dir",
+        "/home/gituga/durable-memory-demo/build",
+        "--output-on-failure"
+      ]
+    },
+    {
+      "name": "clang_tidy",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "clang-tidy not found; skipping.\n",
+      "command": [
+        "clang-tidy"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "build": [],
+    "clang_tidy": []
+  },
+  "text": "=== Agent Report ===\n\n[clang_format_check] rc=1 cmd=clang-format <check>\nclang-format differences found in:\n- tests/error_export_test.cpp\n\n[build] rc=0 cmd=/usr/bin/cmake --build /home/gituga/durable-memory-demo/build\n[ 11%] Built target hello\n[ 22%] Built target construction_visualizer\n[ 33%] Built target scheduler_export\n[ 44%] Built target smoke_test\n[ 55%] Built target validation_test\n[ 66%] Built target core_model_test\n[ 77%] Built target cpm_engine_test\n[ 88%] Built target export_test\n[100%] Built target error_export_test\n\n[ctest] rc=0 cmd=/usr/bin/ctest --test-dir /home/gituga/durable-memory-demo/build --output-on-failure\nInternal ctest changing into directory: /home/gituga/durable-memory-demo/build\nTest project /home/gituga/durable-memory-demo/build\n    Start 1: smoke\n1/6 Test #1: smoke ............................   Passed    0.01 sec\n    Start 2: validation\n2/6 Test #2: validation .......................   Passed    0.01 sec\n    Start 3: core_model\n3/6 Test #3: core_model .......................   Passed    0.01 sec\n    Start 4: cpm_engine\n4/6 Test #4: cpm_engine .......................   Passed    0.01 sec\n    Start 5: export\n5/6 Test #5: export ...........................   Passed    0.02 sec\n    Start 6: error_export\n6/6 Test #6: error_export .....................   Passed    0.01 sec\n\n100% tests passed, 0 tests failed out of 6\n\nTotal Test time (real) =   0.06 sec\n\n[clang_tidy] rc=0 cmd=clang-tidy\nclang-tidy not found; skipping.\n\n=== Summary ===\n- clang-format: FAIL\n- build: OK\n- tests: OK/SKIP\n- clang-tidy: OK/SKIP\n- diagnostics: build=0 tidy=0\n"
+}

@@ -1,0 +1,7 @@
+{
+  "tasks": [
+    {"id": "A", "name": "Task A", "duration": 5, "preds": ["C"]},
+    {"id": "B", "name": "Task B", "duration": 3, "preds": ["A"]},
+    {"id": "C", "name": "Task C", "duration": 2, "preds": ["B"]}
+  ]
+}

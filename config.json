@@ -1,0 +1,6 @@
+{
+  "numFloors": 3,
+  "durationOverrides": {
+    "2.4.2": 12
+  }
+}

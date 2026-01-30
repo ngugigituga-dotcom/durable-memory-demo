@@ -1,0 +1,32 @@
+Change Dir: '/home/gituga/durable-memory-demo/build'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile smoke_test
+/usr/bin/cmake -S/home/gituga/durable-memory-demo -B/home/gituga/durable-memory-demo/build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 smoke_test
+gmake[1]: Entering directory '/home/gituga/durable-memory-demo/build'
+/usr/bin/cmake -S/home/gituga/durable-memory-demo -B/home/gituga/durable-memory-demo/build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/gituga/durable-memory-demo/build/CMakeFiles 2
+/usr/bin/gmake  -f CMakeFiles/Makefile2 CMakeFiles/smoke_test.dir/all
+gmake[2]: Entering directory '/home/gituga/durable-memory-demo/build'
+/usr/bin/gmake  -f CMakeFiles/smoke_test.dir/build.make CMakeFiles/smoke_test.dir/depend
+gmake[3]: Entering directory '/home/gituga/durable-memory-demo/build'
+cd /home/gituga/durable-memory-demo/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/gituga/durable-memory-demo /home/gituga/durable-memory-demo /home/gituga/durable-memory-demo/build /home/gituga/durable-memory-demo/build /home/gituga/durable-memory-demo/build/CMakeFiles/smoke_test.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/home/gituga/durable-memory-demo/build'
+/usr/bin/gmake  -f CMakeFiles/smoke_test.dir/build.make CMakeFiles/smoke_test.dir/build
+gmake[3]: Entering directory '/home/gituga/durable-memory-demo/build'
+[ 50%] Building CXX object CMakeFiles/smoke_test.dir/tests/smoke_test.cpp.o
+/usr/bin/c++  -I/home/gituga/durable-memory-demo/src -g -std=c++20 -MD -MT CMakeFiles/smoke_test.dir/tests/smoke_test.cpp.o -MF CMakeFiles/smoke_test.dir/tests/smoke_test.cpp.o.d -o CMakeFiles/smoke_test.dir/tests/smoke_test.cpp.o -c /home/gituga/durable-memory-demo/tests/smoke_test.cpp
+[100%] Linking CXX executable smoke_test
+/usr/bin/cmake -E cmake_link_script CMakeFiles/smoke_test.dir/link.txt --verbose=1
+/usr/bin/c++ -g CMakeFiles/smoke_test.dir/tests/smoke_test.cpp.o -o smoke_test 
+/usr/bin/ld: /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':
+(.text+0x1b): undefined reference to `main'
+collect2: error: ld returned 1 exit status
+gmake[3]: *** [CMakeFiles/smoke_test.dir/build.make:97: smoke_test] Error 1
+gmake[3]: Leaving directory '/home/gituga/durable-memory-demo/build'
+gmake[2]: *** [CMakeFiles/Makefile2:867: CMakeFiles/smoke_test.dir/all] Error 2
+gmake[2]: Leaving directory '/home/gituga/durable-memory-demo/build'
+gmake[1]: *** [CMakeFiles/Makefile2:874: CMakeFiles/smoke_test.dir/rule] Error 2
+gmake[1]: Leaving directory '/home/gituga/durable-memory-demo/build'
+gmake: *** [Makefile:511: smoke_test] Error 2
+

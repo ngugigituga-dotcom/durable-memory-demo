@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Schedule Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Construction Schedule Visualizer</h1>
+            <div class="controls">
+                <button id="refresh-now" class="refresh-button" title="Refresh schedule data">🔄 Refresh</button>
+                <label class="auto-refresh-toggle">
+                    <input type="checkbox" id="auto-refresh" checked>
+                    Auto-refresh
+                </label>
+                <span id="refresh-status" class="refresh-status"></span>
+                <button id="zoom-in">Zoom In</button>
+                <button id="zoom-out">Zoom Out</button>
+                <button id="collapse-all">Collapse Phases</button>
+                <button id="expand-all">Expand Phases</button>
+                <button id="show-critical-only">Show Critical Path Only</button>
+                <button id="show-all">Show All Tasks</button>
+                <label>
+                    <input type="file" id="json-upload" accept=".json">
+                    Load JSON
+                </label>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Task List -->
+            <div class="left-panel">
+                <h2>Task List</h2>
+                <div class="filters">
+                    <input type="text" id="search-filter" placeholder="Search tasks...">
+                    <select id="phase-filter">
+                        <option value="all">All Phases</option>
+                    </select>
+                    <label>
+                        <input type="checkbox" id="critical-filter">
+                        Critical Only
+                    </label>
+                </div>
+                <div id="task-list" class="task-list">
+                    <!-- Task list will be populated here -->
+                </div>
+            </div>
+
+            <!-- Center Panel: Gantt Chart -->
+            <div class="center-panel">
+                <h2>Gantt Chart <span id="project-duration"></span></h2>
+                <div id="gantt-container" class="gantt-container">
+                    <canvas id="gantt-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel: CPM Details -->
+            <div class="right-panel">
+                <h2>Task Details</h2>
+                <div class="view-toggle">
+                    <button id="show-details-view" class="view-button active">Details</button>
+                    <button id="show-graph-view" class="view-button">Dependency Graph</button>
+                </div>
+                <div id="task-details" class="task-details">
+                    <p class="placeholder">Click a task to see details</p>
+                </div>
+                <div id="dependency-graph" class="dependency-graph" style="display: none;">
+                    <p class="placeholder">Click a task to see dependency graph</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Construction Scheduler - CPM Analysis Tool</p>
+        </footer>
+    </div>
+
+    <!-- Toast notification for updates -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
